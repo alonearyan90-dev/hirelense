@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HireLense — Smart HR Resume Shortlisting Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top App Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <path d="m9 15 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">HireLense</span>
+          <span class="brand-tag">HR Resume Screener</span>
+        </div>
+      </div>
+
+      <!-- Campaign / Hiring Drive Switcher -->
+      <div class="drive-switcher">
+        <label class="drive-label" for="driveSelect">Hiring Drive</label>
+        <div class="drive-select-wrap">
+          <select id="driveSelect" aria-label="Select hiring drive"></select>
+        </div>
+        <button id="newDriveBtn" class="btn btn-ghost btn-icon-sm" title="Create new hiring drive">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button id="manageDriveBtn" class="btn btn-ghost btn-icon-sm" title="Rename or delete drive">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </button>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="topbar-actions">
+        <button id="synonymsBtn" class="btn btn-secondary btn-sm" title="View & edit smart keyword synonyms">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Synonyms</span>
+        </button>
+
+        <div class="dropdown" id="exportDropdown">
+          <button id="exportMenuBtn" class="btn btn-secondary btn-sm" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dropdown-menu" id="exportMenu">
+            <button id="exportShortlistedCsv" class="dropdown-item">
+              <span class="dot dot-emerald"></span>
+              <div>
+                <strong>Shortlisted CSV</strong>
+                <small>Excel-ready shortlist report</small>
+              </div>
+            </button>
+            <button id="exportAllCsv" class="dropdown-item">
+              <span class="dot dot-indigo"></span>
+              <div>
+                <strong>All Candidates CSV</strong>
+                <small>Full screening breakdown</small>
+              </div>
+            </button>
+            <button id="copyEmailsBtn" class="dropdown-item">
+              <span class="dot dot-sky"></span>
+              <div>
+                <strong>Copy Shortlisted Emails</strong>
+                <small>Paste directly into Gmail/Outlook</small>
+              </div>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button id="printReportBtn" class="dropdown-item">
+              <span class="dot dot-slate"></span>
+              <div>
+                <strong>Print / Save PDF Report</strong>
+                <small>Clean management summary</small>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <button id="themeToggleBtn" class="btn btn-ghost btn-icon" title="Toggle light / dark theme" aria-label="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Print-Only Header -->
+    <section class="print-header">
+      <h1 id="printTitle">HireLense — Hiring Report</h1>
+      <p id="printMeta"></p>
+    </section>
+
+    <!-- Setup Grid: Requirements + Upload Zone -->
+    <section class="setup-grid">
+      <!-- Requirements Card -->
+      <div class="card requirements-card">
+        <div class="card-header">
+          <div>
+            <h1 class="card-title">Company Requirement Criteria</h1>
+            <p class="card-subtitle">Define must-have & preferred keywords to score and highlight every resume automatically.</p>
+          </div>
+          <div class="role-presets" aria-label="Quick role presets">
+            <span class="preset-label">Presets:</span>
+            <button type="button" class="preset-chip" data-preset="java">Java + Reasoning</button>
+            <button type="button" class="preset-chip" data-preset="frontend">Frontend</button>
+            <button type="button" class="preset-chip" data-preset="data">Data Analyst</button>
+            <button type="button" class="preset-chip" data-preset="fullstack">Full Stack</button>
+            <button type="button" class="preset-chip" data-preset="hr">HR Role</button>
+          </div>
+        </div>
+
+        <div class="req-grid">
+          <!-- Must-Have Skills -->
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="mustHaveInput" class="field-label">
+                <span class="badge-dot badge-must"></span>
+                Must-Have Skills / Keywords
+              </label>
+              <span class="field-hint">Required · Press Enter or comma</span>
+            </div>
+            <div class="chip-input-box chip-box-must" id="mustHaveBox">
+              <div class="chip-list" id="mustHaveChips"></div>
+              <input
+                type="text"
+                id="mustHaveInput"
+                class="chip-text-input"
+                placeholder="e.g. Java, Logical Reasoning, SQL..."
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <!-- Bonus Skills -->
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="bonusInput" class="field-label">
+                <span class="badge-dot badge-bonus"></span>
+                Preferred / Bonus Skills
+              </label>
+              <span class="field-hint">Boosts ranking score</span>
+            </div>
+            <div class="chip-input-box chip-box-bonus" id="bonusBox">
+              <div class="chip-list" id="bonusChips"></div>
+              <input
+                type="text"
+                id="bonusInput"
+                class="chip-text-input"
+                placeholder="e.g. Spring Boot, DSA, Communication..."
+                autocomplete="off"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Threshold & Options Row -->
+        <div class="controls-bar">
+          <div class="control-item">
+            <label for="targetCountInput">Shortlist Target (Top N)</label>
+            <div class="stepper-input">
+              <button type="button" class="step-btn" id="targetDecBtn" aria-label="Decrease target">−</button>
+              <input type="number" id="targetCountInput" min="1" max="500" value="10" />
+              <button type="button" class="step-btn" id="targetIncBtn" aria-label="Increase target">+</button>
+            </div>
+          </div>
+
+          <div class="control-item control-slider">
+            <label for="minScoreInput">
+              Min Score
+              <strong id="minScoreValue">50%</strong>
+            </label>
+            <input type="range" id="minScoreInput" min="0" max="100" step="5" value="50" />
+          </div>
+
+          <div class="control-item control-slider">
+            <label for="mustWeightInput">
+              Must-Have Weight
+              <strong id="mustWeightValue">75%</strong>
+            </label>
+            <input type="range" id="mustWeightInput" min="30" max="100" step="5" value="75" />
+          </div>
+
+          <div class="control-toggles">
+            <label class="toggle-pill" title="Require EVERY must-have keyword to appear for a candidate to qualify">
+              <input type="checkbox" id="strictModeCheck" checked />
+              <span>Strict All Must-Have</span>
+            </label>
+            <label class="toggle-pill" title="Automatically match related terms (e.g. Analytical Thinking for Logical Reasoning)">
+              <input type="checkbox" id="synonymsCheck" checked />
+              <span>Smart Synonyms</span>
+            </label>
+            <label class="toggle-pill" title="Prevent partial word matches (e.g. Java won't match JavaScript)">
+              <input type="checkbox" id="wholeWordCheck" checked />
+              <span>Whole Word</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upload Resumes Card -->
+      <div class="card upload-card">
+        <div class="card-header compact">
+          <div>
+            <h2 class="card-title">Upload Resumes</h2>
+            <p class="card-subtitle">Drop 10 or 100+ resumes — instant browser screening.</p>
+          </div>
+          <span class="privacy-badge" title="All parsing happens locally inside your browser">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Local &amp; Private
+          </span>
+        </div>
+
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Drop resumes here or click to browse">
+          <div class="dropzone-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <p class="dropzone-title">Drag &amp; drop resumes here</p>
+          <p class="dropzone-sub">Supports <strong>PDF, DOCX, TXT, MD, RTF</strong> in bulk</p>
+          <div class="dropzone-buttons">
+            <button type="button" class="btn btn-primary btn-sm" id="uploadFilesBtn">Select Files</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="uploadFolderBtn">Folder</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="pasteTextBtn">Paste Text</button>
+          </div>
+          <input type="file" id="fileInput" multiple accept=".pdf,.docx,.txt,.md,.rtf,.csv,.json" hidden />
+          <input type="file" id="folderInput" webkitdirectory directory multiple hidden />
+        </div>
+
+        <!-- Upload Progress -->
+        <div class="upload-progress hidden" id="uploadProgress">
+          <div class="progress-info">
+            <span id="progressLabel">Parsing resumes...</span>
+            <strong id="progressCount">0 / 0</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="upload-footer">
+          <button type="button" class="btn-link" id="loadSampleBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Try with 25 Sample Resumes
+          </button>
+          <span class="format-pills">
+            <span>PDF</span><span>DOCX</span><span>TXT</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Summary Strip -->
+    <section class="kpi-strip" aria-label="Screening summary metrics">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Resumes</span>
+        <div class="kpi-value-row">
+          <strong class="kpi-value" id="kpiTotal">0</strong>
+          <span class="kpi-meta" id="kpiTotalMeta">Uploaded</span>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-emerald">
+        <span class="kpi-label">Qualified Candidates</span>
+        <div class="kpi-value-row">
+          <strong class="kpi-value" id="kpiQualified">0</strong>
+          <span class="kpi-meta" id="kpiQualifiedMeta">Meet all criteria</span>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-indigo">
+        <span class="kpi-label">Shortlisted Ratio</span>
+        <div class="kpi-value-row">
+          <strong class="kpi-value" id="kpiShortlisted">0 / 10</strong>
+          <span class="kpi-meta" id="kpiShortlistedMeta">Target quota</span>
+        </div>
+        <div class="kpi-mini-bar"><div id="kpiShortlistBar" style="width: 0%"></div></div>
+      </div>
+
+      <div class="kpi-card">
+        <span class="kpi-label">Avg Match Score</span>
+        <div class="kpi-value-row">
+          <strong class="kpi-value" id="kpiAvgScore">0%</strong>
+          <span class="kpi-meta" id="kpiTopScore">Top: —</span>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-coverage">
+        <span class="kpi-label">Must-Have Skill Coverage</span>
+        <div class="coverage-bars" id="skillCoverageBars">
+          <span class="muted-small">Add resumes to see skill coverage</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Candidate Leaderboard Card -->
+    <section class="card results-card">
+      <div class="results-toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Candidate filter">
+          <button class="filter-tab active" data-filter="all">All <span class="tab-count" id="countAll">0</span></button>
+          <button class="filter-tab" data-filter="shortlisted">Shortlisted <span class="tab-count tab-emerald" id="countShortlisted">0</span></button>
+          <button class="filter-tab" data-filter="qualified">Qualified <span class="tab-count tab-indigo" id="countQualified">0</span></button>
+          <button class="filter-tab" data-filter="hold">On Hold <span class="tab-count tab-amber" id="countHold">0</span></button>
+          <button class="filter-tab" data-filter="partial">Needs Review <span class="tab-count" id="countPartial">0</span></button>
+          <button class="filter-tab" data-filter="rejected">Rejected <span class="tab-count tab-rose" id="countRejected">0</span></button>
+        </div>
+
+        <div class="toolbar-actions">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchInput" placeholder="Search name, email, skill..." />
+            <button type="button" id="clearSearchBtn" class="clear-search hidden" aria-label="Clear search">×</button>
+          </div>
+
+          <select id="sortSelect" class="select-sm" aria-label="Sort candidates">
+            <option value="score">Sort: Highest Score</option>
+            <option value="must">Sort: Most Must-Have</option>
+            <option value="hits">Sort: Keyword Frequency</option>
+            <option value="exp">Sort: Experience</option>
+            <option value="name">Sort: Name (A–Z)</option>
+          </select>
+
+          <button type="button" class="btn btn-primary btn-sm" id="autoShortlistBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span id="autoShortlistLabel">Auto-Shortlist Top 10</span>
+          </button>
+
+          <button type="button" class="btn btn-ghost btn-sm text-danger" id="clearAllBtn" title="Remove all resumes from this drive">
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Bulk Selection Bar -->
+      <div class="bulk-bar hidden" id="bulkBar">
+        <span id="bulkSelectedText">0 selected</span>
+        <div class="bulk-actions">
+          <button type="button" class="btn btn-xs btn-emerald" data-bulk="shortlisted">✓ Shortlist</button>
+          <button type="button" class="btn btn-xs btn-amber" data-bulk="hold">⏸ Hold</button>
+          <button type="button" class="btn btn-xs btn-rose" data-bulk="rejected">✗ Reject</button>
+          <button type="button" class="btn btn-xs btn-secondary" data-bulk="pending">Reset Status</button>
+          <button type="button" class="btn btn-xs btn-ghost text-danger" data-bulk="delete">Delete</button>
+          <button type="button" class="btn btn-xs btn-ghost" id="bulkCancelBtn">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Results Table -->
+      <div class="table-wrap" id="tableWrap">
+        <table class="candidate-table">
+          <thead>
+            <tr>
+              <th class="col-check"><input type="checkbox" id="selectAllCheckbox" aria-label="Select all visible" /></th>
+              <th class="col-rank">#</th>
+              <th class="col-candidate">Candidate</th>
+              <th class="col-score">Match Score</th>
+              <th class="col-must">Must-Have Keywords</th>
+              <th class="col-bonus">Bonus Matches</th>
+              <th class="col-status">HR Decision</th>
+              <th class="col-action"></th>
+            </tr>
+          </thead>
+          <tbody id="candidateTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-illustration">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h3 id="emptyTitle">No resumes uploaded yet</h3>
+        <p id="emptyDesc">Upload a batch of PDF, DOCX, or TXT resumes — or load 25 realistic sample resumes to instantly test shortlisting the top 10 candidates with <strong>Java</strong> &amp; <strong>Logical Reasoning</strong>.</p>
+        <div class="empty-actions">
+          <button type="button" class="btn btn-primary" id="emptySampleBtn">Load 25 Sample Resumes</button>
+          <button type="button" class="btn btn-secondary" id="emptyUploadBtn">Upload Resume Files</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Resume Inspector Drawer -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside class="drawer hidden" id="inspectorDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerName">
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <div class="drawer-rank-row">
+          <span class="rank-pill" id="drawerRank">#1</span>
+          <span class="score-pill-lg" id="drawerScore">92%</span>
+          <span class="file-badge" id="drawerFileBadge">PDF</span>
+        </div>
+        <h2 id="drawerName">Candidate Name</h2>
+        <div class="drawer-meta" id="drawerMeta"></div>
+      </div>
+
+      <div class="drawer-top-controls">
+        <button type="button" class="btn btn-ghost btn-icon-sm" id="prevCandidateBtn" title="Previous candidate (←)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" class="btn btn-ghost btn-icon-sm" id="nextCandidateBtn" title="Next candidate (→)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button type="button" class="btn btn-ghost btn-icon-sm" id="closeDrawerBtn" title="Close (Esc)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Decision Buttons Bar -->
+    <div class="drawer-decision-bar">
+      <div class="decision-group" role="group" aria-label="Candidate decision">
+        <button type="button" class="dec-btn dec-shortlist" data-status="shortlisted">✓ Shortlist</button>
+        <button type="button" class="dec-btn dec-hold" data-status="hold">⏸ On Hold</button>
+        <button type="button" class="dec-btn dec-reject" data-status="rejected">✗ Reject</button>
+      </div>
+      <div class="drawer-score-summary" id="drawerScoreBreakdown"></div>
+    </div>
+
+    <!-- Keyword Jump Pills -->
+    <div class="drawer-keywords">
+      <div class="drawer-kw-header">
+        <span>Matched &amp; Missing Keywords <small>(click a keyword to jump to highlights)</small></span>
+        <span id="drawerTotalHits" class="muted-small"></span>
+      </div>
+      <div class="drawer-kw-chips" id="drawerKeywordChips"></div>
+    </div>
+
+    <!-- Resume Highlight Toolbar -->
+    <div class="viewer-toolbar">
+      <div class="match-nav">
+        <button type="button" class="btn btn-xs btn-secondary" id="prevMatchBtn" title="Previous highlighted match">↑ Prev</button>
+        <span id="matchCounter" class="match-counter">0 / 0 matches</span>
+        <button type="button" class="btn btn-xs btn-secondary" id="nextMatchBtn" title="Next highlighted match">Next ↓</button>
+      </div>
+      <div class="viewer-toggles">
+        <label class="mini-check"><input type="checkbox" id="highlightMustCheck" checked /> <span class="swatch swatch-must"></span> Must-Have</label>
+        <label class="mini-check"><input type="checkbox" id="highlightBonusCheck" checked /> <span class="swatch swatch-bonus"></span> Bonus</label>
+        <label class="mini-check"><input type="checkbox" id="snippetsOnlyCheck" /> Snippets only</label>
+      </div>
+    </div>
+
+    <!-- Highlighted Resume Text -->
+    <div class="drawer-body">
+      <div class="resume-content" id="resumeContent"></div>
+
+      <!-- HR Notes -->
+      <div class="notes-section">
+        <div class="notes-header">
+          <label for="hrNotesInput">HR Evaluation Notes</label>
+          <span class="muted-small" id="notesSavedLabel">Auto-saved</span>
+        </div>
+        <textarea id="hrNotesInput" rows="3" placeholder="Add interview notes, strengths, red flags, expected CTC, notice period..."></textarea>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Paste Resume Modal -->
+  <div class="modal-backdrop hidden" id="pasteModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Paste Resume Text</h3>
+        <button type="button" class="btn btn-ghost btn-icon-sm modal-close" data-close="pasteModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label for="pasteNameInput">Candidate Name (optional)</label>
+          <input type="text" id="pasteNameInput" class="input" placeholder="Auto-detected if left blank" />
+        </div>
+        <div class="form-row">
+          <label for="pasteResumeInput">Resume Text</label>
+          <textarea id="pasteResumeInput" class="input mono-input" rows="10" placeholder="Paste full resume content here..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary modal-close" data-close="pasteModal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="savePastedBtn">Add &amp; Screen Resume</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drive Management Modal -->
+  <div class="modal-backdrop hidden" id="driveModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="driveModalTitle">New Hiring Drive</h3>
+        <button type="button" class="btn btn-ghost btn-icon-sm modal-close" data-close="driveModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label for="driveNameInput">Drive / Job Opening Name</label>
+          <input type="text" id="driveNameInput" class="input" placeholder="e.g. Java Developer Batch 2026" />
+        </div>
+      </div>
+      <div class="modal-footer spread">
+        <button type="button" class="btn btn-ghost text-danger hidden" id="deleteDriveBtn">Delete Drive</button>
+        <div class="btn-group-right">
+          <button type="button" class="btn btn-secondary modal-close" data-close="driveModal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="saveDriveBtn">Save Drive</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Synonyms Modal -->
+  <div class="modal-backdrop hidden" id="synonymsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Smart Keyword Synonyms</h3>
+        <button type="button" class="btn btn-ghost btn-icon-sm modal-close" data-close="synonymsModal">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          When <strong>Smart Synonyms</strong> is enabled, resumes containing any related phrase will also match and be highlighted. You can customize mappings below (format: <code>keyword: alias1, alias2, alias3</code>).
+        </p>
+        <textarea id="synonymsEditor" class="input mono-input" rows="12"></textarea>
+      </div>
+      <div class="modal-footer spread">
+        <button type="button" class="btn btn-ghost" id="resetSynonymsBtn">Reset Defaults</button>
+        <div class="btn-group-right">
+          <button type="button" class="btn btn-secondary modal-close" data-close="synonymsModal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="saveSynonymsBtn">Save &amp; Re-score</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- External parsers for PDF & DOCX (graceful offline fallbacks built into parser.js) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" defer></script>
+
+  <!-- App scripts -->
+  <script src="sampleData.js" defer></script>
+  <script src="parser.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
